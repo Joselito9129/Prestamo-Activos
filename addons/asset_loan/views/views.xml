@@ -1,0 +1,69 @@
+<odoo>
+    <record id="action_asset_loan" model="ir.actions.act_window">
+        <field name="name">Prestamo de activos</field>
+        <field name="res_model">asset.loan</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_asset_loan_root" name="Prestamo de activos" sequence="10"/>
+    <menuitem id="menu_asset_loan" name="Loans" parent="menu_asset_loan_root"
+              action="action_asset_loan" sequence="10"/>
+
+    <record id="view_asset_loan_list" model="ir.ui.view">
+        <field name="name">asset.loan.list</field>
+        <field name="model">asset.loan</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" readonly="state != 'draft'"/>
+                <field name="employee_id" readonly="state != 'draft'" required="1"/>
+                <field name="asset_name" readonly="state != 'draft'" required="1"/>
+                <field name="loan_date" readonly="state != 'draft'" required="1"/>
+                <field name="state" readonly="state != 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asset_loan_form" model="ir.ui.view">
+        <field name="name">asset.loan.form</field>
+        <field name="model">asset.loan</field>
+        <field name="arch" type="xml">
+            <form string="Prestamo de activos" edit="1" create="1" delete="0">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,loaned,returned"/>
+
+                    <button name="action_loan" type="object" string="Confirmar Prestamo"
+                            class="btn-primary" invisible="state != 'draft'" />
+
+                    <button name="action_return" type="object" string="Marcar como retornado"
+                            class="btn-secondary" invisible="state != 'loaned'"/>
+                    <button name="%(action_report_asset_loan)d" type="action"
+                            string="Volante de Entrega" class="btn-primary"
+                            invisible="state == 'draft'"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="loan_date"/>
+                        </group>
+                        <group>
+                            <field name="asset_name"/>
+                            <field name="signature" widget="signature"/>
+                        </group>
+                    </group>
+                </sheet>
+
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+</odoo>

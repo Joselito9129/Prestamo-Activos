@@ -1,0 +1,33 @@
+<odoo>
+  <template id="report_asset_loan_document">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="o">
+        <t t-call="web.external_layout">
+          <div class="page">
+            <h2>Volante de Entrega</h2>
+
+            <table class="table table-sm o_main_table">
+              <tr><th>Referencia</th><td><span t-esc="o.name"/></td></tr>
+              <tr><th>Empleado</th><td><span t-esc="o.employee_id.name"/></td></tr>
+              <tr><th>Activo</th><td><span t-esc="o.asset_name"/></td></tr>
+              <tr><th>Fecha</th><td><span t-esc="o.loan_date"/></td></tr>
+              <tr><th>Estado</th><td><span t-esc="o.state"/></td></tr>
+            </table>
+
+            <div style="margin-top: 25px;">
+              <h4>Firma del empleado</h4>
+              <t t-if="o.signature">
+                <img t-att-src="'data:image/png;base64,%s' % (o.signature.decode() if isinstance(o.signature, (bytes, bytearray)) else o.signature)"
+                     style="max-height:140px; border:1px solid #ccc; padding:8px;"/>
+              </t>
+              <t t-else="">
+                <p><i>No se capturó firma.</i></p>
+              </t>
+            </div>
+
+          </div>
+        </t>
+      </t>
+    </t>
+  </template>
+</odoo>
